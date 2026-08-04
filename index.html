@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Змейка</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game-container">
+  <canvas id="canvas"></canvas>
+  <div id="hud">
+    <div>Счёт: <strong id="h-score">0</strong></div>
+    <div>Уровень: <strong id="h-level">0</strong></div>
+    <div>Время: <strong id="h-timer">0:00</strong></div>
+    <div id="h-phase" style="font-size:11px;color:#888;margin-top:2px;">🔴 простые</div>
+    <div id="h-testmode" style="display:none;font-size:10px;color:#f39c12;letter-spacing:.06em">⚙ ТЕСТ</div>
+    <button id="sound-toggle" title="Звук вкл/выкл">🔊</button>
+  </div>
+  <div id="berserk-bar-wrap"><div id="berserk-bar-label">Берсерк</div><div id="berserk-bar"></div></div>
+  <div id="freeze-bar-wrap"><div id="freeze-bar-label">Заморозка</div><div id="freeze-bar"></div></div>
+  <div id="slow-bar-wrap"><div id="slow-bar-label">Замедление</div><div id="slow-bar"></div></div>
+  <div id="overlay">
+    <div id="overlay-title">Змейка</div>
+    <div class="stats-row" id="stats-row" style="display:none">
+      <div class="stat"><strong id="f-score">0</strong>очков</div>
+      <div class="stat"><strong id="f-time">0:00</strong>времени</div>
+      <div class="stat"><strong id="f-level">0</strong>уровень</div>
+      <div class="stat"><strong id="f-combo">0</strong>макс комбо</div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="overlay-btn" id="start-btn">Начать</button>
+      <button class="overlay-btn" id="boss-btn">Босс (Тренировка)</button>
+    </div>
+    <div class="food-legend">
+      <span style="color:#5dade2">замедлить врагов</span>
+      <span style="color:#a569bd">заморозка врагов</span>
+      <span style="color:#f39c12">берсерк — жрёт врагов и стены</span>
+      <span style="color:#e74c3c">💥 бомба — уничтожить врагов рядом</span>
+      <span style="color:#2ecc71">☄️ убить всех врагов</span>
+    </div>
+    <div class="food-legend" style="margin-top:.3rem">
+      <span style="color:#e74c3c">🔺 обычный враг</span>
+      <span style="color:#ff6b9d">● быстрый</span>
+      <span style="color:#8e44ad">⬡ тяжёлый (только берсерк)</span>
+      <span style="color:#e67e22">💣 бомбардировщик</span>
+    </div>
+    <div class="overlay-hint" id="overlay-hint">Мышь / Тач / WASD &nbsp;·&nbsp; P — пауза</div>
+    <!-- Выбор стартового уровня -->
+    <div id="level-select" style="display:flex;flex-direction:column;align-items:center;gap:.5rem">
+      <div style="font-size:.72rem;color:#555;letter-spacing:.08em;text-transform:uppercase">Стартовый уровень</div>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center">
+        <button class="level-btn active" data-level="0" >0 — Новичок</button>
+        <button class="level-btn" data-level="4" >4 — Умные враги</button>
+        <button class="level-btn" data-level="8" >8 — Охотники</button>
+        <button class="level-btn" data-level="12">12 — Хаос</button>
+      </div>
+    </div>
+    <!-- Выбор стартовой арены -->
+    <div id="arena-select" style="display:flex;flex-direction:column;align-items:center;gap:.5rem;margin-top:.4rem">
+      <div style="font-size:.72rem;color:#555;letter-spacing:.08em;text-transform:uppercase">Стартовая арена</div>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center">
+        <button class="arena-btn active" data-arena="open">🌿 Открытое поле</button>
+        <button class="arena-btn" data-arena="cross">✚ Крест</button>
+        <button class="arena-btn" data-arena="maze">🧩 Лабиринт</button>
+        <button class="arena-btn" data-arena="ring">⭕ Кольцо</button>
+        <button class="arena-btn" data-arena="random">🎲 Случайная</button>
+      </div>
+    </div>
+  </div>
+  <div id="joystick-base"><div id="joystick-stick"></div></div>
+</div>
+<div id="sidebar">
+  <h2>Лидеры</h2>
+  <table id="leaderboard">
+    <thead><tr><th>#</th><th>Очки</th><th>Время</th></tr></thead>
+    <tbody id="lb-body"></tbody>
+  </table>
+</div>
+
+<!-- Скрипты загружаются по порядку (defer гарантирует выполнение после парсинга DOM) -->
+<script src="js/cfg.js" defer></script>
+<script src="js/sound.js" defer></script>
+<script src="js/spatial-grid.js" defer></script>
+<script src="js/ui.js" defer></script>
+<script src="js/sprites.js" defer></script>
+<script src="js/background.js" defer></script>
+<script src="js/enemy.js" defer></script>
+<script src="js/boss.js" defer></script>
+<script src="js/game.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/input.js" defer></script>
+</body>
+</html>
